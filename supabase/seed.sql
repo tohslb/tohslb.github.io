@@ -65,14 +65,14 @@ insert into public.players (
   peak_no, rating, speed, consistency, transitioning, updated_by
 )
 values
-  (1,  'IlllIlIlIlIllIIIlll','Celestial', array['Bounces', 'Corner Cutting', 'Momentum'],           'PC',   'USA',         'us',     1,    9.79, 9.70, 8.30, 7.80, 'Vzkey'),
+  (1,  'KingPiplupi',        'Celestial', array['Bounces', 'Corner Cutting', 'Momentum'],           'PC',   'USA',         'us',     1,    9.79, 9.70, 8.30, 7.80, 'Vzkey'),
   (2,  'c2duy',              'Celestial', array['Routes', 'Bounces', 'Corner Cutting'],             'PC',   'Vietnam',     'vn',     2,    9.75, 9.67, 7.80, 8.00, 'Vzkey'),
   (3,  'scatpac392',         'Celestial', array['Routes', 'Bounces', 'Corner Cutting', 'Momentum'], 'PC',   'Scotland',    'gb-sct', 3,    9.76, 9.72, 7.60, 8.20, 'Vzkey'),
   (4,  'Th4nderStrike',      'Celestial', array['Routes', 'Corner Cutting', 'Transitions'],         'PC',   'Cambodia',    'kh',     1,    9.75, 9.70, 7.50, 8.60, 'Vzkey'),
   (5,  'Chesnq',             'Celestial', array['Routes', 'Transitions', 'Corner Cutting'],         'PC',   'Sweden',      'se',     3,    9.75, 9.67, 7.66, 8.60, 'Vzkey'),
   (6,  '1tzFuze',            'Mythical',  array['Corner Cutting'],                                  'PC',   'Lithuania',   'lt',     1,    9.72, 9.65, 7.60, 7.80, 'Vzkey'),
   (7,  'WlwLoverYuri',       'Mythical',  array['Corner Cutting'],                                  'PC',   'Vietnam',     'vn',     1,    9.71, 9.63, 7.60, 7.90, 'Vzkey'),
-  (8,  'IIllIIIlllIIl',      'Mythical',  array['Routes', 'Bounces'],                               'PC',   'Germany',     'de',     8,    9.71, 9.65, 7.50, 8.00, 'Vzkey'),
+  (8,  'IlllIlIlIlIllIIIlll','Mythical',  array['Routes', 'Bounces'],                               'PC',   'Germany',     'de',     8,    9.71, 9.65, 7.50, 8.00, 'Vzkey'),
   (9,  'ChampionLegend500',  'Mythical',  array['Bounces'],                                         'PC',   'Philippines', 'ph',     3,    9.71, 9.67, 7.40, 8.00, 'Vzkey'),
   (10, 'avangelics',         'Mythical',  array['Bounces', 'Corner Cutting'],                       'PC',   'USA',         'us',     1,    9.70, 9.70, 7.30, 7.90, 'Vzkey'),
   (11, 'Cookeizu',           'Champion',  array['Corner Cutting'],                                  'PC',   'India',       'in',     7,    9.65, 9.63, 7.30, 7.40, 'Vzkey'),

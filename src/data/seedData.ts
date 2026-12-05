@@ -109,7 +109,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
   {
     id: 'p-1',
     rankNo: 1,
-    username: 'IlllIlIlIlIllIIIlll',
+    username: 'KingPiplupi',
     tier: 'Celestial',
     speedSources: ['Bounces', 'Corner Cutting', 'Momentum'],
     device: 'PC',
@@ -207,7 +207,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
   {
     id: 'p-8',
     rankNo: 8,
-    username: 'IIllIIIlllIIl',
+    username: 'IlllIlIlIlIllIIIlll',
     tier: 'Mythical',
     speedSources: ['Routes', 'Bounces'],
     device: 'PC',
