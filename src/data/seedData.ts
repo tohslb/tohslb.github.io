@@ -108,7 +108,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'us',
     peakNo: 1,
     speed: 9.7,
-    consistency: 8.3,
+    consistency: 9,
     transitioning: 7.8,
   },
   {
@@ -122,7 +122,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'vn',
     peakNo: 2,
     speed: 9.67,
-    consistency: 7.8,
+    consistency: 8.5,
     transitioning: 8,
   },
   {
@@ -136,7 +136,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'gb-sct',
     peakNo: 3,
     speed: 9.72,
-    consistency: 7.6,
+    consistency: 8.3,
     transitioning: 8.2,
   },
   {
@@ -150,7 +150,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'kh',
     peakNo: 1,
     speed: 9.7,
-    consistency: 7.5,
+    consistency: 8.2,
     transitioning: 8.6,
   },
   {
@@ -164,7 +164,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'se',
     peakNo: 3,
     speed: 9.67,
-    consistency: 7.66,
+    consistency: 8.36,
     transitioning: 8.6,
   },
   {
@@ -178,7 +178,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'lt',
     peakNo: 1,
     speed: 9.65,
-    consistency: 7.6,
+    consistency: 8.3,
     transitioning: 7.8,
   },
   {
@@ -192,7 +192,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'vn',
     peakNo: 1,
     speed: 9.63,
-    consistency: 7.6,
+    consistency: 8.3,
     transitioning: 7.9,
   },
   {
@@ -206,7 +206,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'de',
     peakNo: 8,
     speed: 9.65,
-    consistency: 7.5,
+    consistency: 8.2,
     transitioning: 8,
   },
   {
@@ -220,7 +220,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'ph',
     peakNo: 3,
     speed: 9.67,
-    consistency: 7.4,
+    consistency: 8.1,
     transitioning: 8,
   },
   {
@@ -234,7 +234,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'us',
     peakNo: 1,
     speed: 9.7,
-    consistency: 7.3,
+    consistency: 8,
     transitioning: 7.9,
   },
   {
@@ -248,7 +248,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'in',
     peakNo: 7,
     speed: 9.63,
-    consistency: 7.3,
+    consistency: 8,
     transitioning: 7.4,
   },
   {
@@ -262,7 +262,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'ru',
     peakNo: null,
     speed: 9.63,
-    consistency: 7.4,
+    consistency: 8.1,
     transitioning: 8,
   },
   {
@@ -276,7 +276,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'fi',
     peakNo: 10,
     speed: 9.63,
-    consistency: 7.5,
+    consistency: 8.2,
     transitioning: 7.4,
   },
   {
@@ -290,7 +290,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'ae',
     peakNo: 13,
     speed: 9.6,
-    consistency: 7.4,
+    consistency: 8.1,
     transitioning: 7.2,
   },
   {
@@ -304,7 +304,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'ru',
     peakNo: null,
     speed: 9.63,
-    consistency: 7.2,
+    consistency: 7.9,
     transitioning: 7.7,
   },
   {
@@ -318,7 +318,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 've',
     peakNo: 4,
     speed: 9.58,
-    consistency: 7.1,
+    consistency: 7.8,
     transitioning: 7.3,
   },
   {
@@ -332,7 +332,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'in',
     peakNo: 4,
     speed: 9.58,
-    consistency: 7.4,
+    consistency: 8.1,
     transitioning: 7.7,
   },
   {
@@ -346,7 +346,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'lb',
     peakNo: 1,
     speed: 9.6,
-    consistency: 7.4,
+    consistency: 8.1,
     transitioning: 7.8,
   },
   {
@@ -360,7 +360,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'lb',
     peakNo: 2,
     speed: 9.55,
-    consistency: 7.5,
+    consistency: 8.2,
     transitioning: 7,
   },
   {
@@ -374,7 +374,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'cl',
     peakNo: null,
     speed: 9.55,
-    consistency: 6.9,
+    consistency: 7.6,
     transitioning: 7.1,
   },
   {
@@ -388,7 +388,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'tr',
     peakNo: null,
     speed: 9.6,
-    consistency: 7,
+    consistency: 7.7,
     transitioning: 7.3,
   },
   {
@@ -402,7 +402,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'br',
     peakNo: null,
     speed: 9.53,
-    consistency: 7.2,
+    consistency: 7.9,
     transitioning: 7.2,
   },
   {
@@ -416,7 +416,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'es',
     peakNo: null,
     speed: 9.5,
-    consistency: 6.8,
+    consistency: 7.5,
     transitioning: 7.5,
   },
   {
@@ -430,7 +430,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'hk',
     peakNo: null,
     speed: 9.53,
-    consistency: 6.9,
+    consistency: 7.6,
     transitioning: 7.3,
   },
   {
@@ -444,7 +444,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
     countryCode: 'in',
     peakNo: null,
     speed: 9.48,
-    consistency: 7,
+    consistency: 7.7,
     transitioning: 6.9,
   },
 ];
