@@ -86,7 +86,7 @@ values
   (19, 'pkstight',           'Diamond',   array['Corner Cutting'],                                  'PC',   'Lebanon',     'lb',     2,    9.61, 9.55, 7.50, 7.00, 'Vzkey'),
   (20, 'Pipetas23',          'Diamond',   array['Routes'],                                          'PC',   'Chile',       'cl',     null, 9.51, 9.55, 6.90, 7.10, 'Vzkey'),
   (21, 'dr7ccco',            'Gold',      array['Routes'],                                          'PC',   'Turkey',      'tr',     null, 9.57, 9.60, 7.00, 7.30, 'Vzkey'),
-  (22, 'kjugaioio2',         'Gold',      array['Routes', 'Corner Cutting'],                        'PC',   'Brazil',      'br',     null, 9.57, 9.53, 7.20, 7.20, 'Vzkey'),
+  (22, 'lcjogafofo2',        'Gold',      array['Routes', 'Corner Cutting'],                        'PC',   'Brazil',      'br',     null, 9.57, 9.53, 7.20, 7.20, 'Vzkey'),
   (23, 'Josep574',           'Gold',      array['Corner Cutting', 'Routes'],                        'PC',   'Spain',       'es',     null, 9.49, 9.50, 6.80, 7.50, 'Vzkey'),
   (24, 'BoscoMM',            'Gold',      array['Corner Cutting'],                                  'PC',   'Hong Kong',   'hk',     null, 9.52, 9.53, 6.90, 7.30, 'Vzkey'),
   (25, 'beat4chater',        'Gold',      array['Corner Cutting'],                                  'PC',   'India',       'in',     null, 9.48, 9.48, 7.00, 6.90, 'Vzkey');

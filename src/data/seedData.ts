@@ -403,7 +403,7 @@ const RAW_SEED_PLAYERS: RawSeedPlayer[] = [
   {
     id: 'p-22',
     rankNo: 22,
-    username: 'kjugaioio2',
+    username: 'lcjogafofo2',
     tier: 'Gold',
     speedSources: ['Routes', 'Corner Cutting'],
     device: 'PC',
