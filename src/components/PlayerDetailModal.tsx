@@ -115,12 +115,20 @@ export function PlayerDetailModal({
         ? getRobloxFallbackUrl(player.username)
         : '#';
 
+  const robloxSubtitle = !player
+    ? undefined
+    : loadingRoblox
+      ? 'Loading Roblox display name…'
+      : robloxProfile?.found && robloxProfile.displayName
+        ? robloxProfile.displayName
+        : undefined;
+
   return (
     <ModalDialog
       open={Boolean(player)}
       onClose={onClose}
       title={player ? `#${player.rankNo} — @${player.username}` : 'Player Profile'}
-      subtitle={player ? `${player.tier} Tier · ${player.country}` : undefined}
+      subtitle={robloxSubtitle}
       lightDismiss
       maxWidthClass="max-w-xl"
     >

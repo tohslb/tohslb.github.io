@@ -65,7 +65,7 @@ insert into public.players (
   peak_no, rating, speed, consistency, transitioning, updated_by
 )
 values
-  (1,  'KingPiplupi',        'Celestial', array['Bounces', 'Corner Cutting', 'Momentum'],           'PC',   'USA',         'us',     1,    9.79, 9.70, 8.30, 7.80, 'Vzkey'),
+  (1,  'IlllIlIlIlIllIIIlll','Celestial', array['Bounces', 'Corner Cutting', 'Momentum'],           'PC',   'USA',         'us',     1,    9.79, 9.70, 8.30, 7.80, 'Vzkey'),
   (2,  'c2duy',              'Celestial', array['Routes', 'Bounces', 'Corner Cutting'],             'PC',   'Vietnam',     'vn',     2,    9.75, 9.67, 7.80, 8.00, 'Vzkey'),
   (3,  'scatpac392',         'Celestial', array['Routes', 'Bounces', 'Corner Cutting', 'Momentum'], 'PC',   'Scotland',    'gb-sct', 3,    9.76, 9.72, 7.60, 8.20, 'Vzkey'),
   (4,  'Th4nderStrike',      'Celestial', array['Routes', 'Corner Cutting', 'Transitions'],         'PC',   'Cambodia',    'kh',     1,    9.75, 9.70, 7.50, 8.60, 'Vzkey'),
