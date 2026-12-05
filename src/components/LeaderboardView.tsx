@@ -666,45 +666,9 @@ export function LeaderboardView({
         {sortAnnouncement}
       </div>
 
-      {/* Tier Quick-Filter Strip + Live Averages */}
-      <div className="grid gap-3 lg:grid-cols-[1fr_auto]">
-        <div className="glass-panel flex flex-wrap items-center gap-2 rounded-2xl p-2.5">
-          <button
-            type="button"
-            onClick={() => setTierFilter('ALL')}
-            className={`tier-chip rounded-xl border px-3.5 py-1.5 text-xs font-bold ${
-              tierFilter === 'ALL'
-                ? 'border-white/30 bg-white text-slate-950 shadow-md'
-                : 'border-white/12 bg-white/[0.05] text-slate-200 hover:border-white/25 hover:bg-white/[0.1]'
-            }`}
-          >
-            All Tiers{' '}
-            <span className={tierFilter === 'ALL' ? 'text-slate-600' : 'text-slate-400'}>
-              {players.length}
-            </span>
-          </button>
-
-          {TIERS.map((t) => {
-            const active = tierFilter === t;
-            const meta = TIER_META[t];
-            return (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTierFilter(active ? 'ALL' : t)}
-                className={`tier-chip font-display inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold tracking-wide ${
-                  active ? meta.chipActive : meta.chipIdle
-                }`}
-              >
-                <span>{t}</span>
-                <span className="font-mono text-[11px] opacity-80">{tierCounts[t]}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Live Filtered Stats Summary */}
-        <div className="glass-panel flex flex-wrap items-center gap-4 rounded-2xl px-4 py-2 text-xs">
+      {/* Live Filtered Stats Summary */}
+      <div className="glass-panel flex flex-wrap items-center justify-between gap-4 rounded-2xl px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-4">
           <div>
             <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               Showing
@@ -748,6 +712,16 @@ export function LeaderboardView({
             </span>
           </div>
         </div>
+        {tierFilter !== 'ALL' && (
+          <button
+            type="button"
+            onClick={() => setTierFilter('ALL')}
+            className="btn-surface inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-amber-200"
+          >
+            Tier: {tierFilter}
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* Main Search + QoL Controls Bar */}
@@ -850,7 +824,25 @@ export function LeaderboardView({
         >
           <div className="filter-drawer-inner">
             <div className="mt-3 space-y-3 border-t border-white/10 pt-3">
-              <div className="grid gap-2.5 sm:grid-cols-3">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                <label className="block">
+                  <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Tier
+                  </span>
+                  <select
+                    value={tierFilter}
+                    onChange={(e) => setTierFilter(e.target.value as Tier | 'ALL')}
+                    className="h-9 w-full rounded-xl border border-white/12 bg-slate-950/80 px-2.5 text-xs text-slate-100 focus:border-amber-400/70 focus:outline-none"
+                  >
+                    <option value="ALL">All Tiers ({players.length})</option>
+                    {TIERS.map((t) => (
+                      <option key={t} value={t}>
+                        {t} ({tierCounts[t]})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
                 <label className="block">
                   <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     Country
