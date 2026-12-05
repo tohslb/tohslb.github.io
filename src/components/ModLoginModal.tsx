@@ -87,6 +87,8 @@ export function ModLoginModal({ open, onClose, onSuccess }: ModLoginModalProps) 
     onClose();
   };
 
+  const isRateLimitError = error.toLowerCase().includes('rate limit');
+
   return (
     <ModalDialog
       open={open}
@@ -97,6 +99,49 @@ export function ModLoginModal({ open, onClose, onSuccess }: ModLoginModalProps) 
       maxWidthClass="max-w-md"
     >
       <div className="space-y-4">
+        {isSupabaseMode && step !== 'otp' && (
+          <div
+            role="tablist"
+            aria-label="Sign-in method"
+            className="grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-slate-950/70 p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={step === 'password'}
+              onClick={() => {
+                setError('');
+                setStep('password');
+              }}
+              className={`btn-press inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                step === 'password'
+                  ? 'bg-white/15 text-white'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+              Password
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={step === 'email'}
+              onClick={() => {
+                setError('');
+                setStep('email');
+              }}
+              className={`btn-press inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                step === 'email'
+                  ? 'bg-white/15 text-white'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              Email Link
+            </button>
+          </div>
+        )}
+
         {step === 'email' && (
           <form onSubmit={handleEmailSubmit} className="space-y-4">
             <div className="flex items-start gap-2.5 rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-3 text-xs leading-relaxed text-amber-100/90">
@@ -134,12 +179,29 @@ export function ModLoginModal({ open, onClose, onSuccess }: ModLoginModalProps) 
             </label>
 
             {error && (
-              <p
+              <div
                 role="alert"
-                className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-3 py-2 text-xs text-rose-200"
+                className="space-y-2 rounded-xl border border-rose-400/35 bg-rose-500/15 px-3 py-2.5 text-xs text-rose-200"
               >
-                {error}
-              </p>
+                <p>
+                  {isRateLimitError
+                    ? 'Email rate limit reached (Supabase free SMTP allows 2 emails/hour). Use Password sign-in instead or wait a few minutes.'
+                    : error}
+                </p>
+                {isRateLimitError && isSupabaseMode && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError('');
+                      setStep('password');
+                    }}
+                    className="btn-surface inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white"
+                  >
+                    <KeyRound className="h-3 w-3 text-amber-300" aria-hidden="true" />
+                    Switch to Password Sign In
+                  </button>
+                )}
+              </div>
             )}
 
             <button
@@ -153,21 +215,6 @@ export function ModLoginModal({ open, onClose, onSuccess }: ModLoginModalProps) 
                   ? 'Verify Email & Send Sign-In Link'
                   : 'Verify Email & Sign In'}
             </button>
-
-            {isSupabaseMode && (
-              <div className="text-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setError('');
-                    setStep('password');
-                  }}
-                  className="text-[11px] font-medium text-slate-400 transition-colors hover:text-slate-200"
-                >
-                  Have a password? Sign in with password instead
-                </button>
-              </div>
-            )}
           </form>
         )}
 
