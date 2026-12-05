@@ -454,7 +454,7 @@ export function LeaderboardView({
         </td>
 
         {/* Rank No */}
-        <td data-label="No." className={cellPad}>
+        <td data-label="Rank" className={cellPad}>
           <RankNumber rankNo={p.rankNo} tier={p.tier} />
         </td>
 
@@ -487,7 +487,7 @@ export function LeaderboardView({
         </th>
 
         {/* Tier */}
-        <td data-label="Rank" className={cellPad}>
+        <td data-label="Tier" className={cellPad}>
           <button
             type="button"
             onClick={() => setTierFilter((cur) => (cur === p.tier ? 'ALL' : p.tier))}
@@ -629,9 +629,9 @@ export function LeaderboardView({
               <span className="sr-status">Compare</span>
               <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
             </th>
-            {renderSortHeader('rankNo', 'No.')}
+            {renderSortHeader('rankNo', 'Rank')}
             {renderSortHeader('username', 'Username')}
-            {renderSortHeader('tier', 'Rank')}
+            {renderSortHeader('tier', 'Tier')}
             <th
               scope="col"
               className="border-b border-white/10 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-400"

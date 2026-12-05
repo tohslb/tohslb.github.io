@@ -9,7 +9,8 @@ values
   ('Vzkey',  'vzkeyyy@gmail.com',           'owner',     true),
   ('Duy',    'robloxdavidduy@gmail.com',    'moderator', true),
   ('Tain',   'taintheepic@gmail.com',       'moderator', true),
-  ('Cheese', 'cheeseokoklolsure@gmail.com', 'moderator', true)
+  ('Cheese', 'cheeseokoklolsure@gmail.com', 'moderator', true),
+  ('Noah',   'noah13jh@gmail.com',          'moderator', true)
 on conflict (email) do update set
   display_name = excluded.display_name,
   role = excluded.role,

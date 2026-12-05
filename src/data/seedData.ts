@@ -80,6 +80,15 @@ export const SEED_MODERATORS: Moderator[] = [
     active: true,
     createdAt: SEED_TIMESTAMP,
   },
+  {
+    id: 'mod-5',
+    displayName: 'Noah',
+    email: 'noah13jh@gmail.com',
+    discordUsername: '',
+    role: 'moderator',
+    active: true,
+    createdAt: SEED_TIMESTAMP,
+  },
 ];
 
 export const SEED_AUDIT_LOGS: AuditLogEntry[] = [

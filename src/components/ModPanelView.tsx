@@ -244,7 +244,7 @@ export function ModPanelView({
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.03] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                   <th className="px-3 py-2.5">Order</th>
-                  <th className="px-3 py-2.5">No.</th>
+                  <th className="px-3 py-2.5">Rank</th>
                   <th className="px-3 py-2.5">Username</th>
                   <th className="px-3 py-2.5">Tier</th>
                   <th className="px-3 py-2.5 text-right">Rating</th>
