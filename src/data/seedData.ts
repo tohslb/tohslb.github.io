@@ -72,15 +72,6 @@ export const SEED_MODERATORS: Moderator[] = [
     createdAt: SEED_TIMESTAMP,
   },
   {
-    id: 'mod-4',
-    displayName: 'Cheese',
-    email: 'cheeseokoklolsure@gmail.com',
-    discordUsername: '',
-    role: 'moderator',
-    active: true,
-    createdAt: SEED_TIMESTAMP,
-  },
-  {
     id: 'mod-5',
     displayName: 'Noah',
     email: 'noah13jh@gmail.com',
