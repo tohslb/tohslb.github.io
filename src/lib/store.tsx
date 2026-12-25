@@ -31,7 +31,7 @@ import {
   rulesEqual,
   settingsEqual,
 } from './pendingChanges';
-import { calculateRating } from './rating';
+import { calculateRating, calculateRawRating, getTierForRank } from './rating';
 import { isSupabaseConfigured, supabase } from './supabase';
 
 const STORAGE_KEYS = {
@@ -122,12 +122,47 @@ function sanitizeSpeedSources(sources: string[]): string[] {
 function normalizeRanks(list: Player[]): Player[] {
   return [...list]
     .sort((a, b) => a.rankNo - b.rankNo)
-    .map((p, idx) => ({
-      ...p,
-      rankNo: idx + 1,
-      speedSources: sanitizeSpeedSources(p.speedSources ?? []),
-      rating: calculateRating(p.speed, p.consistency, p.transitioning),
-    }));
+    .map((p, idx) => {
+      const rankNo = idx + 1;
+      return {
+        ...p,
+        rankNo,
+        tier: getTierForRank(rankNo),
+        speedSources: sanitizeSpeedSources(p.speedSources ?? []),
+        rating: calculateRating(p.speed, p.consistency, p.transitioning),
+      };
+    });
+}
+
+function sortPlayersByRating(list: Player[], editedPlayerId?: string): Player[] {
+  return [...list]
+    .sort((a, b) => {
+      const aRating = a.rating;
+      const bRating = b.rating;
+      if (aRating === null && bRating === null) return a.rankNo - b.rankNo;
+      if (aRating === null) return 1;
+      if (bRating === null) return -1;
+      if (bRating !== aRating) return bRating - aRating;
+
+      const aRaw = calculateRawRating(a.speed, a.consistency, a.transitioning) ?? -1;
+      const bRaw = calculateRawRating(b.speed, b.consistency, b.transitioning) ?? -1;
+      if (bRaw !== aRaw) return bRaw - aRaw;
+
+      return a.rankNo - b.rankNo;
+    })
+    .map((p, idx) => {
+      const rankNo = idx + 1;
+      const peakNo =
+        p.id === editedPlayerId && p.peakNo !== null && rankNo < p.peakNo
+          ? rankNo
+          : p.peakNo;
+      return {
+        ...p,
+        rankNo,
+        tier: getTierForRank(rankNo),
+        peakNo,
+      };
+    });
 }
 
 function insertAtRank(list: Player[], target: Player, desiredRank: number): Player[] {
@@ -144,7 +179,7 @@ function insertAtRank(list: Player[], target: Player, desiredRank: number): Play
       p.id === target.id && p.peakNo !== null && rankNo < p.peakNo
         ? rankNo
         : p.peakNo;
-    return { ...p, rankNo, peakNo };
+    return { ...p, rankNo, tier: getTierForRank(rankNo), peakNo };
   });
 }
 
@@ -692,7 +727,31 @@ export function LeaderboardProvider({ children }: { children: React.ReactNode })
         updatedBy: modName,
       };
 
-      setPlayers((prev) => insertAtRank(prev, nextPlayer, nextPlayer.rankNo));
+      setPlayers((prev) => {
+        const existing = prev.find((p) => p.id === nextPlayer.id);
+        const prevRaw = existing
+          ? calculateRawRating(
+              existing.speed,
+              existing.consistency,
+              existing.transitioning
+            )
+          : null;
+        const nextRaw = calculateRawRating(
+          nextPlayer.speed,
+          nextPlayer.consistency,
+          nextPlayer.transitioning
+        );
+        const ratingChanged = !existing || prevRaw !== nextRaw;
+
+        if (nextPlayer.rating !== null && ratingChanged) {
+          const merged = existing
+            ? prev.map((p) => (p.id === nextPlayer.id ? nextPlayer : p))
+            : [...prev, nextPlayer];
+          return sortPlayersByRating(merged, nextPlayer.id);
+        }
+
+        return insertAtRank(prev, nextPlayer, nextPlayer.rankNo);
+      });
 
       if (modNote?.trim()) {
         setDraftNotes((prev) => ({ ...prev, [playerId]: modNote.trim() }));

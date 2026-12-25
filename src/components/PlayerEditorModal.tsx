@@ -166,7 +166,7 @@ export function PlayerEditorModal({
       open={open}
       onClose={onClose}
       title={player ? `Edit Player: @${player.username}` : 'Add New Player'}
-      subtitle="Changes update leaderboard ranks automatically and are recorded in the Changelog."
+      subtitle="Editing stats automatically recalculates Rating and updates leaderboard rank & tier."
       lightDismiss={false}
       maxWidthClass="max-w-2xl"
       footer={

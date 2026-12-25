@@ -88,14 +88,12 @@ function RankNumber({ rankNo, tier }: { rankNo: number; tier: Tier }) {
 function StatCell({
   value,
   max,
-  floor,
   tier,
   emphasize,
   fixedDecimals,
 }: {
   value: number | null;
   max: number;
-  floor: number;
   tier: Tier;
   emphasize?: boolean;
   fixedDecimals?: number;
@@ -104,10 +102,10 @@ function StatCell({
     return <span className="font-mono text-slate-500">—</span>;
   }
 
-  const normalized = Math.max(
-    12,
-    Math.min(100, ((value - floor) / (max - floor)) * 100)
-  );
+  // Gentle quadratic curve on /10 so high stats (8-10) stay proportionally full
+  // while still making differences above 8 clearly visible.
+  const ratio = Math.max(0, Math.min(1, value / max));
+  const normalized = Math.max(4, Math.min(100, Math.pow(ratio, 2) * 100));
 
   return (
     <div className="inline-flex flex-col items-end gap-1">
@@ -120,7 +118,7 @@ function StatCell({
       </span>
       <div
         aria-hidden="true"
-        className="h-1 w-12 overflow-hidden rounded-full bg-white/10"
+        className="h-1 w-14 overflow-hidden rounded-full bg-white/10"
       >
         <div
           className={`h-full rounded-full bg-gradient-to-r ${TIER_META[tier].barGradient}`}
@@ -547,7 +545,6 @@ export function LeaderboardView({
           <StatCell
             value={p.rating}
             max={10}
-            floor={9.0}
             tier={p.tier}
             emphasize
             fixedDecimals={2}
@@ -559,7 +556,6 @@ export function LeaderboardView({
           <StatCell
             value={p.speed}
             max={10}
-            floor={9.0}
             tier={p.tier}
           />
         </td>
@@ -569,7 +565,6 @@ export function LeaderboardView({
           <StatCell
             value={p.consistency}
             max={10}
-            floor={6.0}
             tier={p.tier}
           />
         </td>
@@ -579,7 +574,6 @@ export function LeaderboardView({
           <StatCell
             value={p.transitioning}
             max={10}
-            floor={6.0}
             tier={p.tier}
           />
         </td>
